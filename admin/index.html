@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园导航管理后台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 登录页面 -->
+  <div id="auth-page" class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <h1>校园导航</h1>
+        <p>管理后台登录</p>
+      </div>
+      <form id="login-form" class="auth-form">
+        <div class="auth-field">
+          <label>用户名</label>
+          <input type="text" id="login-username" placeholder="请输入用户名" required>
+        </div>
+        <div class="auth-field">
+          <label>密码</label>
+          <input type="password" id="login-password" placeholder="请输入密码" required>
+        </div>
+        <button type="submit" class="auth-btn" id="login-btn">登 录</button>
+        <div id="login-error" class="auth-error"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-container" id="admin-container" style="display:none;">
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>校园导航</h2>
+        <p>管理后台</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-page="spots">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>景点管理</span>
+        </a>
+        <a href="#" class="nav-item" data-page="categories">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>分类管理</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"></path>
+          </svg>
+          <span>系统设置</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="current-user">管理员</span>
+        </div>
+        <button class="logout-btn" id="logout-btn">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1 id="page-title">景点管理</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="add-spot-btn">+ 添加景点</button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <div id="spots-page" class="page-content active">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="搜索景点名称...">
+            <select id="category-filter">
+              <option value="">全部分类</option>
+              <option value="教学区">教学区</option>
+              <option value="生活区">生活区</option>
+              <option value="景点">景点</option>
+              <option value="行政区">行政区</option>
+            </select>
+            <div class="batch-actions" id="batch-actions" style="display:none;">
+              <span class="batch-count" id="batch-count">已选 0 项</span>
+              <button class="btn btn-danger btn-sm" id="batch-delete-btn">批量删除</button>
+              <button class="btn btn-secondary btn-sm" id="batch-hot-btn">批量设为热门</button>
+              <button class="btn btn-secondary btn-sm" id="batch-unhot-btn">批量取消热门</button>
+              <button class="btn btn-secondary btn-sm" id="batch-category-btn">批量修改分类</button>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:40px;"><input type="checkbox" id="select-all-checkbox"></th>
+                <th>名称</th>
+                <th>分类</th>
+                <th>地址</th>
+                <th>热门</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="spots-table-body">
+              <!-- 动态加载 -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="categories-page" class="page-content">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>分类名称</th>
+                <th>景点数量</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="categories-table-body">
+            </tbody>
+          </table>
+        </div>
+
+        <div id="settings-page" class="page-content">
+          <div class="settings-section">
+            <h3>数据统计</h3>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-number" id="stat-total">0</div>
+                <div class="stat-label">总景点数</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" id="stat-hot">0</div>
+                <div class="stat-label">热门景点</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" id="stat-categories">0</div>
+                <div class="stat-label">分类数</div>
+              </div>
+            </div>
+          </div>
+          <div class="settings-section">
+            <h3>地图设置</h3>
+            <form id="settings-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>地图中心纬度</label>
+                  <input type="number" id="setting-lat" step="0.000001" value="25.3115">
+                </div>
+                <div class="form-group">
+                  <label>地图中心经度</label>
+                  <input type="number" id="setting-lng" step="0.000001" value="110.4159">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>默认缩放级别</label>
+                  <input type="number" id="setting-zoom" min="1" max="20" value="16">
+                </div>
+                <div class="form-group">
+                  <label>默认围栏半径(米)</label>
+                  <input type="number" id="setting-geofence" value="50">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>学校名称</label>
+                <input type="text" id="setting-school" value="桂林电子科技大学">
+              </div>
+              <button type="submit" class="btn btn-primary">保存设置</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 添加/编辑景点模态框 -->
+  <div id="spot-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">添加景点</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="spot-form">
+          <input type="hidden" id="spot-id">
+          
+          <div class="form-group">
+            <label>景点名称 *</label>
+            <input type="text" id="spot-name" required>
+          </div>
+
+          <div class="form-group">
+            <label>分类 *</label>
+            <select id="spot-category" required>
+              <option value="">请选择</option>
+              <option value="教学区">教学区</option>
+              <option value="生活区">生活区</option>
+              <option value="景点">景点</option>
+              <option value="行政区">行政区</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>坐标来源</label>
+            <select id="spot-coord-system">
+              <option value="gcj02">腾讯/高德地图 (GCJ-02)</option>
+              <option value="bd09">百度地图 (BD-09)</option>
+            </select>
+            <small style="color:#888;font-size:12px;">如果经纬度来自百度地图，请选择"百度地图"，系统会自动转换</small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>纬度 *</label>
+              <input type="number" id="spot-latitude" step="0.000001" required>
+            </div>
+            <div class="form-group">
+              <label>经度 *</label>
+              <input type="number" id="spot-longitude" step="0.000001" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>地址</label>
+            <input type="text" id="spot-address">
+          </div>
+
+          <div class="form-group">
+            <label>描述</label>
+            <textarea id="spot-description" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>景点图片</label>
+            <input type="file" id="spot-image" accept="image/*">
+            <div id="image-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label>语音讲解</label>
+            <input type="file" id="spot-audio" accept="audio/*">
+            <div id="audio-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label>地理围栏半径(米)</label>
+            <input type="number" id="spot-geofence" value="50">
+          </div>
+
+          <div class="form-group">
+            <label>开放时间</label>
+            <input type="text" id="spot-opentime" placeholder="例如: 8:00-18:00">
+          </div>
+
+          <div class="form-group">
+            <label>联系方式</label>
+            <input type="text" id="spot-contact">
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="spot-hot">
+              <span>设为热门景点</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-btn">取消</button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="category-modal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 id="category-modal-title">添加分类</h2>
+        <span class="close category-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="category-form">
+          <input type="hidden" id="category-old-name">
+          <div class="form-group">
+            <label>分类名称 *</label>
+            <input type="text" id="category-name" required>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="category-cancel-btn">取消</button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

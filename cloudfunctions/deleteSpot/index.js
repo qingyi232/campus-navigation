@@ -1,0 +1,25 @@
+const cloud = require('wx-server-sdk')
+
+cloud.init({
+  env: cloud.DYNAMIC_CURRENT_ENV
+})
+
+const db = cloud.database()
+
+exports.main = async (event, context) => {
+  const { id } = event
+
+  try {
+    const result = await db.collection('spots').doc(id).remove()
+
+    return {
+      success: true,
+      data: result
+    }
+  } catch (err) {
+    return {
+      success: false,
+      error: err
+    }
+  }
+}

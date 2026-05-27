@@ -1,0 +1,189 @@
+.my-container {
+  min-height: 100vh;
+  background: var(--bg-color);
+  padding-bottom: 40rpx;
+}
+
+/* User Card Section */
+.user-card-wrapper {
+  padding: 30rpx 30rpx 0;
+  margin-bottom: 30rpx;
+}
+
+.user-card {
+  background: #ffffff;
+  padding: 40rpx 30rpx;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+  background: #f0f0f0;
+  border: 4rpx solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.user-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8rpx;
+}
+
+.user-desc {
+  font-size: 26rpx;
+  color: var(--text-light);
+}
+
+.login-btn {
+  padding: 12rpx 32rpx;
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: 100rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.user-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 30rpx;
+  border-top: 1rpx solid rgba(0,0,0,0.05);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--text-sub);
+}
+
+/* Menu List Section */
+.menu-section {
+  padding: 0 30rpx;
+}
+
+.menu-card {
+  padding: 10rpx 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 30rpx;
+  position: relative;
+}
+
+.menu-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 100rpx;
+  right: 30rpx;
+  height: 1rpx;
+  background: #f5f5f5;
+}
+
+.menu-item:last-child::after {
+  display: none;
+}
+
+.menu-item:active {
+  background-color: #fcfcfc;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.icon-box {
+  width: 72rpx;
+  height: 72rpx;
+  background: var(--secondary-color);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.menu-icon {
+  width: 36rpx;
+  height: 36rpx;
+  opacity: 0.8;
+}
+
+.menu-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  color: var(--text-main);
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.menu-desc {
+  font-size: 22rpx;
+  color: var(--text-light);
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  margin-left: 20rpx;
+}
+
+/* Version Info */
+.version-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.app-name {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.version-code {
+  font-size: 20rpx;
+  color: var(--text-light);
+  font-family: monospace;
+}

@@ -1,0 +1,160 @@
+<view class="map-container">
+  <map
+    id="map"
+    class="map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    circles="{{circles}}"
+    polyline="{{polyline}}"
+    show-location
+    enable-3D="{{enable3D}}"
+    show-compass="{{showCompass}}"
+    enable-overlooking="{{enableOverlooking}}"
+    enable-zoom="{{enableZoom}}"
+    enable-scroll="{{enableScroll}}"
+    enable-rotate="{{enableRotate}}"
+    enable-satellite="{{enableSatellite}}"
+    show-scale
+    enable-poi
+    bindmarkertap="onMarkerTap"
+  >
+    <view class="map-controls">
+      <view class="control-btn" bindtap="showSearchBar">
+        <image class="control-icon" src="/images/icon-search.png"></image>
+        <text class="control-text">搜索</text>
+      </view>
+
+      <view class="control-btn" bindtap="toggleCategoryFilter">
+        <image class="control-icon" src="/images/icon-filter.png"></image>
+        <text class="control-text">筛选</text>
+      </view>
+      
+      <view class="control-btn" bindtap="backToSchool">
+        <image class="control-icon" src="/images/icon-home.png"></image>
+        <text class="control-text">学校</text>
+      </view>
+
+      <view class="control-btn" bindtap="getUserLocation">
+        <image class="control-icon" src="/images/icon-location.png"></image>
+        <text class="control-text">定位</text>
+      </view>
+
+      <view class="control-btn" bindtap="toggle3D">
+        <image class="control-icon" src="/images/icon-3d.png"></image>
+        <text class="control-text">3D</text>
+      </view>
+
+      <view class="control-btn" bindtap="toggleSatellite">
+        <image class="control-icon" src="/images/icon-satellite.png"></image>
+        <text class="control-text">卫星</text>
+      </view>
+    </view>
+  </map>
+
+  <!-- 搜索框 -->
+  <view class="search-panel {{showSearch ? 'show' : ''}}">
+    <view class="search-header">
+      <text class="search-title">搜索地点</text>
+      <text class="search-close" bindtap="showSearchBar">×</text>
+    </view>
+    <view class="search-input-wrapper">
+      <input 
+        class="search-input" 
+        placeholder="输入地点名称..." 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+    <!-- 实时模糊搜索结果 -->
+    <scroll-view class="search-results" scroll-y wx:if="{{searchResults.length > 0}}">
+      <view class="search-result-item" wx:for="{{searchResults}}" wx:key="_id" bindtap="onSearchResultTap" data-id="{{item._id}}">
+        <view class="result-name">{{item.name}}</view>
+        <view class="result-info">{{item.category}} · {{item.address || ''}}</view>
+      </view>
+    </scroll-view>
+    <view class="search-tips" wx:if="{{searchResults.length === 0}}">
+      <text class="tip-title">快速切换：</text>
+      <text class="tip-item" bindtap="backToSchool">花江校区</text>
+      <text class="tip-item" data-campus="jinjiling" bindtap="quickSwitchCampus">金鸡岭校区</text>
+      <text class="tip-item" data-campus="liuhe" bindtap="quickSwitchCampus">六合路校区</text>
+      <text class="tip-item" data-campus="beihai" bindtap="quickSwitchCampus">北海校区</text>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-filter {{showCategoryFilter ? 'show' : ''}}">
+    <view class="filter-header">
+      <text class="filter-title">选择类别</text>
+      <text class="filter-close" bindtap="toggleCategoryFilter">×</text>
+    </view>
+    <view class="filter-list">
+      <view 
+        class="filter-item {{currentCategory === item ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="index"
+        bindtap="selectCategory"
+        data-category="{{item}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 导航信息卡片 -->
+  <view class="nav-card {{showNavCard ? 'show' : ''}}" wx:if="{{navTarget}}">
+    <view class="nav-card-header">
+      <view class="nav-card-title">
+        <text class="nav-label">步行导航</text>
+        <text class="nav-dest">{{navTarget.name}}</text>
+      </view>
+      <view class="nav-card-close" bindtap="cancelNavigation">×</view>
+    </view>
+    <view class="nav-card-info">
+      <view class="nav-stat">
+        <text class="nav-stat-value">{{navDistance}}</text>
+        <text class="nav-stat-label">距离</text>
+      </view>
+      <view class="nav-stat">
+        <text class="nav-stat-value">{{navDuration}}</text>
+        <text class="nav-stat-label">预计步行</text>
+      </view>
+    </view>
+    <view class="nav-card-actions">
+      <view class="nav-btn cancel" bindtap="cancelNavigation">取消导航</view>
+      <view class="nav-btn primary" bindtap="openSystemNav">开始导航</view>
+    </view>
+  </view>
+
+  <!-- 地理围栏触发卡片 -->
+  <view class="geofence-card {{showGeofenceCard ? 'show' : ''}}" wx:if="{{geofenceSpot}}">
+    <view class="geofence-close" bindtap="closeGeofenceCard">×</view>
+    <view class="geofence-content">
+      <image 
+        class="geofence-image" 
+        src="{{geofenceSpot.imageUrl}}" 
+        mode="aspectFill"
+        wx:if="{{geofenceSpot.imageUrl}}"
+      ></image>
+      <view class="geofence-info">
+        <text class="geofence-title">{{geofenceSpot.name}}</text>
+        <text class="geofence-category">{{geofenceSpot.category}}</text>
+        <text class="geofence-desc">{{geofenceSpot.shortDescription || geofenceSpot.description}}</text>
+      </view>
+    </view>
+    <view class="geofence-actions">
+      <view class="geofence-btn" bindtap="toggleGeofenceAudio">
+        <text>{{isPlayingGeofence ? '暂停播放' : (geofenceSpot.audioUrl ? '语音讲解' : 'AI讲解')}}</text>
+      </view>
+      <view class="geofence-btn" bindtap="goToGeofenceSpotDetail">
+        <text>查看详情</text>
+      </view>
+      <view class="geofence-btn primary" bindtap="navigateToGeofenceSpot">
+        <text>导航前往</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,105 @@
+<view class="index-container">
+  <!-- 沉浸式头部 -->
+  <view class="hero-section">
+    <view class="hero-decoration"></view>
+    <view class="hero-content">
+      <view class="hero-title">
+        <text class="en">EXPLORE</text>
+        <text class="cn">探索校园</text>
+      </view>
+      <text class="hero-subtitle">智能导览 · 语音讲解 · 路径规划</text>
+    </view>
+  </view>
+
+  <!-- 悬浮核心导航 -->
+  <view class="main-nav-container">
+    <view class="nav-card card" bindtap="goToMap">
+      <view class="nav-icon-box">
+        <image class="nav-icon" src="/images/icon-map.png" mode="aspectFit"></image>
+      </view>
+      <view class="nav-text">
+        <text class="nav-title">校园地图</text>
+        <text class="nav-desc">全景预览</text>
+      </view>
+    </view>
+    
+    <view class="nav-card card" bindtap="startNavigation">
+      <view class="nav-icon-box">
+        <image class="nav-icon" src="/images/icon-nav.png" mode="aspectFit"></image>
+      </view>
+      <view class="nav-text">
+        <text class="nav-title">路径导航</text>
+        <text class="nav-desc">快速指引</text>
+      </view>
+    </view>
+    
+    <view class="nav-card card" bindtap="goToSpots">
+      <view class="nav-icon-box">
+        <image class="nav-icon" src="/images/icon-marker-white.png" mode="aspectFit"></image>
+      </view>
+      <view class="nav-text">
+        <text class="nav-title">景点导览</text>
+        <text class="nav-desc">语音讲解</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门景点 -->
+  <view class="section-container">
+    <view class="section-header" bindtap="goToSpots">
+      <view class="section-title-group">
+        <text class="section-title">热门打卡</text>
+        <text class="section-subtitle">POPULAR SPOTS</text>
+      </view>
+      <view class="section-more">
+        <text>全部</text>
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+    
+    <scroll-view class="spots-scroll" scroll-x enable-flex>
+      <view class="spot-card card" wx:for="{{hotSpots}}" wx:key="_id" bindtap="goToSpotDetail" data-id="{{item._id}}">
+        <view class="card-image-box">
+          <image class="card-image" src="{{item.imageUrl || '/images/icon-empty.png'}}" mode="aspectFill"></image>
+          <view class="card-category-tag">{{item.category}}</view>
+        </view>
+        <view class="card-info">
+          <text class="card-title text-truncate">{{item.name}}</text>
+          <text class="card-desc text-truncate">{{item.shortDescription || item.description}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 功能特色 -->
+  <view class="section-container">
+    <view class="section-header">
+      <view class="section-title-group">
+        <text class="section-title">功能亮点</text>
+        <text class="section-subtitle">FEATURES</text>
+      </view>
+    </view>
+    <view class="features-grid">
+      <view class="feature-box card">
+        <image class="feature-img" src="/images/icon-marker-dark.png"></image>
+        <text class="f-title">精准定位</text>
+        <text class="f-desc">GPS实时校准</text>
+      </view>
+      <view class="feature-box card">
+        <image class="feature-img" src="/images/icon-mic.png"></image>
+        <text class="f-title">语音讲解</text>
+        <text class="f-desc">智能随身导游</text>
+      </view>
+      <view class="feature-box card">
+        <image class="feature-img" src="/images/icon-route.png"></image>
+        <text class="f-title">智能导航</text>
+        <text class="f-desc">最优路径规划</text>
+      </view>
+      <view class="feature-box card">
+        <image class="feature-img" src="/images/icon-nearby.png"></image>
+        <text class="f-title">地理围栏</text>
+        <text class="f-desc">自动触发感知</text>
+      </view>
+    </view>
+  </view>
+</view>

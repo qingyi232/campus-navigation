@@ -1,0 +1,144 @@
+<view class="route-container">
+  <!-- 地图 -->
+  <map
+    id="routeMap"
+    class="route-map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    show-location
+    enable-zoom
+    enable-scroll
+    show-scale
+    bindmarkertap="onMarkerTap"
+  ></map>
+
+  <!-- 顶部规划面板 -->
+  <view class="plan-panel">
+    <view class="panel-header">
+      <text class="panel-title">路径规划</text>
+      <view class="mode-switch">
+        <view class="mode-btn {{travelMode === 'walking' ? 'active' : ''}}" bindtap="switchMode" data-mode="walking">
+          <text>步行</text>
+        </view>
+        <view class="mode-btn {{travelMode === 'bicycling' ? 'active' : ''}}" bindtap="switchMode" data-mode="bicycling">
+          <text>骑行</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 起点 -->
+    <view class="location-row">
+      <view class="dot start-dot"></view>
+      <view class="location-input" bindtap="selectStart">
+        <text class="{{startPoint ? 'location-text' : 'location-placeholder'}}">
+          {{startPoint ? startPoint.name : '选择起点（默认当前位置）'}}
+        </text>
+      </view>
+      <view class="clear-btn" wx:if="{{startPoint}}" catchtap="clearStart">×</view>
+    </view>
+
+    <!-- 途经点 -->
+    <view class="location-row" wx:for="{{waypoints}}" wx:key="index">
+      <view class="dot way-dot"></view>
+      <view class="location-input" bindtap="selectWaypoint" data-index="{{index}}">
+        <text class="location-text">{{item.name}}</text>
+      </view>
+      <view class="clear-btn" catchtap="removeWaypoint" data-index="{{index}}">×</view>
+    </view>
+
+    <!-- 终点 -->
+    <view class="location-row">
+      <view class="dot end-dot"></view>
+      <view class="location-input" bindtap="selectEnd">
+        <text class="{{endPoint ? 'location-text' : 'location-placeholder'}}">
+          {{endPoint ? endPoint.name : '选择终点'}}
+        </text>
+      </view>
+      <view class="clear-btn" wx:if="{{endPoint}}" catchtap="clearEnd">×</view>
+    </view>
+
+    <!-- 添加途经点 & 开始规划 -->
+    <view class="panel-actions">
+      <view class="add-waypoint-btn" bindtap="addWaypoint" wx:if="{{waypoints.length < 3}}">
+        <text>+ 添加途经点</text>
+      </view>
+      <view class="plan-btn {{endPoint ? 'active' : ''}}" bindtap="startPlanning">
+        <text>开始规划</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 景点选择弹窗 -->
+  <view class="spot-picker {{showSpotPicker ? 'show' : ''}}">
+    <view class="picker-header">
+      <text class="picker-title">选择地点</text>
+      <text class="picker-close" bindtap="closeSpotPicker">×</text>
+    </view>
+    <view class="picker-search">
+      <input class="picker-input" placeholder="搜索景点..." value="{{pickerKeyword}}" bindinput="onPickerSearch" />
+    </view>
+    <view class="picker-option" bindtap="pickCurrentLocation" wx:if="{{pickerTarget === 'start'}}">
+      <view class="dot start-dot" style="margin-right:16rpx;"></view>
+      <text class="picker-option-name">我的当前位置</text>
+    </view>
+    <scroll-view class="picker-list" scroll-y>
+      <view
+        class="picker-item"
+        wx:for="{{filteredSpots}}"
+        wx:key="_id"
+        bindtap="pickSpot"
+        data-index="{{index}}"
+      >
+        <view class="picker-item-info">
+          <text class="picker-item-name">{{item.name}}</text>
+          <text class="picker-item-category">{{item.category}}</text>
+        </view>
+        <text class="picker-item-addr">{{item.address || ''}}</text>
+      </view>
+      <view class="picker-empty" wx:if="{{filteredSpots.length === 0}}">
+        <text>未找到相关地点</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 路线结果卡片 -->
+  <view class="route-result {{showResult ? 'show' : ''}}">
+    <view class="result-header">
+      <view class="result-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{totalDistance}}</text>
+          <text class="stat-label">总距离</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{totalDuration}}</text>
+          <text class="stat-label">预计{{travelMode === 'walking' ? '步行' : '骑行'}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{routeSteps.length}}</text>
+          <text class="stat-label">途经点</text>
+        </view>
+      </view>
+      <view class="result-close" bindtap="clearRoute">×</view>
+    </view>
+
+    <!-- 路线步骤 -->
+    <scroll-view class="route-steps" scroll-y>
+      <view class="step-item" wx:for="{{routeSteps}}" wx:key="index">
+        <view class="step-index">{{index + 1}}</view>
+        <view class="step-info">
+          <text class="step-name">{{item.instruction}}</text>
+          <text class="step-detail">{{item.distance}} · {{item.duration}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部操作 -->
+    <view class="result-actions">
+      <view class="result-btn secondary" bindtap="clearRoute">重新规划</view>
+      <view class="result-btn primary" bindtap="openSystemNav">开始导航</view>
+    </view>
+  </view>
+</view>

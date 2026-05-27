@@ -1,0 +1,9 @@
+{
+  "name": "campusRoute",
+  "version": "1.0.0",
+  "description": "校园路网 Dijkstra 最短路径算法",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

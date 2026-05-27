@@ -1,0 +1,86 @@
+<view class="detail-container" wx:if="{{spot}}">
+  <view class="hero-image-container">
+    <image class="hero-image" src="{{spot.imageUrl || '/images/icon-empty.png'}}" mode="aspectFill" bindtap="previewImage" data-url="{{spot.imageUrl}}"></image>
+    <view class="image-gradient"></view>
+    <view class="hero-content">
+      <view class="category-badge">{{spot.category}}</view>
+      <text class="hero-title">{{spot.name}}</text>
+      <view class="hero-meta">
+        <view class="meta-tag" wx:if="{{spot.campus}}">
+          <image class="meta-icon-sm" src="/images/icon-marker-white.png"></image>
+          <text>{{spot.campus}}</text>
+        </view>
+        <view class="meta-tag" wx:if="{{spot.isHot}}">
+          <image class="meta-icon-sm" src="/images/icon-fire.png"></image>
+          <text>热门打卡</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-body">
+    <!-- 语音讲解卡片 -->
+    <view class="audio-card" bindtap="playAudio">
+      <view class="audio-left">
+        <view class="play-btn-circle">
+          <image class="play-icon" wx:if="{{isPlaying}}" src="/images/icon-pause.png"></image>
+          <image class="play-icon" wx:else src="/images/icon-play.png"></image>
+        </view>
+        <view class="audio-texts">
+          <text class="audio-label">{{spot.audioUrl ? '语音导览' : 'AI智能讲解'}}</text>
+          <text class="audio-status">{{isPlaying ? '正在播放讲解...' : (spot.audioUrl ? '点击聆听背后的故事' : '点击收听智能介绍')}}</text>
+        </view>
+      </view>
+      <image class="audio-wave" src="/images/icon-audio-wave.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 介绍部分 -->
+    <view class="info-section">
+      <view class="section-title">关于这里</view>
+      <text class="description-text">{{spot.description}}</text>
+    </view>
+
+    <!-- 信息网格 -->
+    <view class="info-grid" wx:if="{{spot.address || spot.openTime || spot.contact}}">
+      <view class="info-box" wx:if="{{spot.openTime}}">
+        <image class="info-icon" src="/images/icon-clock.png"></image>
+        <view class="info-detail">
+          <text class="info-label">开放时间</text>
+          <text class="info-val">{{spot.openTime}}</text>
+        </view>
+      </view>
+      
+      <view class="info-box" wx:if="{{spot.contact}}">
+        <image class="info-icon" src="/images/icon-phone.png"></image>
+        <view class="info-detail">
+          <text class="info-label">联系电话</text>
+          <text class="info-val">{{spot.contact}}</text>
+        </view>
+      </view>
+
+      <view class="info-box full-width" wx:if="{{spot.address}}">
+        <image class="info-icon" src="/images/icon-marker-dark.png"></image>
+        <view class="info-detail">
+          <text class="info-label">详细地址</text>
+          <text class="info-val">{{spot.address}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮底部栏 -->
+  <view class="floating-bar">
+    <view class="action-btn-secondary" bindtap="playAudio">
+      <image class="btn-icon" src="/images/icon-headphones.png"></image>
+      <text>{{spot.audioUrl ? '听讲解' : 'AI讲解'}}</text>
+    </view>
+    <view class="action-btn-secondary" bindtap="goToRoutePlan">
+      <image class="btn-icon" src="/images/icon-route.png"></image>
+      <text>路径规划</text>
+    </view>
+    <view class="action-btn-primary" bindtap="navigateToSpot">
+      <image class="btn-icon-white" src="/images/icon-nav-white.png"></image>
+      <text>导航前往</text>
+    </view>
+  </view>
+</view>

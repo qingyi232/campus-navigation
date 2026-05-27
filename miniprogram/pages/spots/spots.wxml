@@ -1,0 +1,65 @@
+<view class="spots-container">
+  <view class="sticky-header">
+    <view class="search-bar">
+      <view class="search-input-wrapper">
+        <image class="search-icon" src="/images/icon-search-gray.png"></image>
+        <input 
+          class="search-input" 
+          placeholder="搜索景点、建筑..." 
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+          bindconfirm="onSearch"
+          placeholder-style="color: #999999;"
+        />
+      </view>
+    </view>
+
+    <scroll-view class="category-tabs" scroll-x enable-flex>
+      <view 
+        class="tab-item {{currentCategory === item ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="index"
+        bindtap="selectCategory"
+        data-category="{{item}}"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <scroll-view class="spots-list" scroll-y>
+    <view class="waterfall">
+      <view class="spot-card card" wx:for="{{spots}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+        <view class="card-cover">
+          <image class="spot-image" src="{{item.imageUrl || '/images/icon-empty.png'}}" mode="aspectFill"></image>
+          <view class="category-tag">{{item.category}}</view>
+          <view class="status-tag" wx:if="{{item.isHot}}">热门</view>
+        </view>
+        
+        <view class="card-content">
+          <view class="card-header">
+            <text class="spot-name">{{item.name}}</text>
+          </view>
+          <text class="spot-desc">{{item.shortDescription || item.description}}</text>
+          
+          <view class="card-footer">
+            <view class="spot-meta">
+              <image class="meta-icon" src="/images/icon-marker-gray.png"></image>
+              <text>{{item.campus || '花江校区'}}</text>
+            </view>
+            <view class="action-btn-circle primary" catchtap="navigateToSpot" data-spot="{{item}}">
+              <image class="btn-icon" src="/images/icon-nav-white.png"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{spots.length === 0}}">
+      <image class="empty-img" src="/images/icon-empty.png"></image>
+      <text class="empty-text">未找到相关地点</text>
+    </view>
+    
+    <view class="list-bottom-spacer"></view>
+  </scroll-view>
+</view>

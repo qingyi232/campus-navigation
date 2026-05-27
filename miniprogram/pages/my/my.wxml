@@ -1,0 +1,61 @@
+<view class="my-container">
+  <!-- 个人卡片 -->
+  <view class="user-card-wrapper">
+    <view class="user-card card">
+      <view class="user-info">
+        <image class="avatar" src="{{userInfo.avatarUrl || '/images/icon-user.png'}}" mode="aspectFill"></image>
+        <view class="user-details">
+          <text class="nickname">{{userInfo.nickName || '点击登录'}}</text>
+          <text class="user-desc">欢迎探索桂电校园</text>
+        </view>
+        <view class="login-btn" wx:if="{{!userInfo}}" bindtap="getUserProfile">
+          <text>登录</text>
+        </view>
+      </view>
+      <view class="user-stats">
+        <view class="stat-item">
+          <text class="stat-num">0</text>
+          <text class="stat-label">足迹</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">0</text>
+          <text class="stat-label">收藏</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">0</text>
+          <text class="stat-label">分享</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-section">
+    <view class="menu-card card">
+      <view 
+        class="menu-item" 
+        wx:for="{{menuList}}" 
+        wx:key="index"
+        bindtap="handleMenuTap"
+        data-index="{{index}}"
+      >
+        <view class="menu-left">
+          <view class="icon-box">
+            <image class="menu-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          </view>
+          <view class="menu-text">
+            <text class="menu-title">{{item.title}}</text>
+            <text class="menu-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+          </view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text class="app-name">桂电校园导航</text>
+    <text class="version-code">Version 1.0.0</text>
+  </view>
+</view>

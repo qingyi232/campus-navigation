@@ -1,0 +1,29 @@
+# TabBar图标占位说明
+
+由于微信小程序的TabBar必须使用PNG图片，这里需要准备以下图标文件：
+
+## 必需的TabBar图标（81x81px）
+
+1. home.png - 首页图标（未选中）
+2. home-active.png - 首页图标（选中）
+3. map.png - 地图图标（未选中）
+4. map-active.png - 地图图标（选中）
+5. spot.png - 景点图标（未选中）
+6. spot-active.png - 景点图标（选中）
+7. user.png - 我的图标（未选中）
+8. user-active.png - 我的图标（选中）
+
+## 临时解决方案
+
+在开发阶段，可以：
+1. 从 iconfont.cn 下载相应图标
+2. 使用在线工具生成简单图标
+3. 或者暂时注释掉 app.json 中的 tabBar 配置
+
+## 推荐图标资源
+
+- iconfont: https://www.iconfont.cn/
+- Flaticon: https://www.flaticon.com/
+- Icons8: https://icons8.com/
+
+下载后放入 miniprogram/images/ 目录即可。

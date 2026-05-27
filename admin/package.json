@@ -1,0 +1,14 @@
+{
+  "name": "campus-nav-admin",
+  "version": "1.0.0",
+  "description": "校园导航管理后台",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "form-data": "^4.0.0"
+  }
+}

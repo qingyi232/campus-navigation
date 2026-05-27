@@ -1,0 +1,17 @@
+{
+  "name": "campus-navigation",
+  "version": "1.0.0",
+  "description": "校园导航系统微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "navigation",
+    "campus"
+  ],
+  "author": "",
+  "license": "ISC"
+}
