@@ -4,3 +4,12 @@ miniprogram_npm/
 *.log
 .vscode/
 .idea/
+
+*.docx
+*.doc
+*.pdf
+*.pptx
+*.ppt
+*.wps
+*.xlsx
+*.xls
